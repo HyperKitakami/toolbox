@@ -3171,3 +3171,317 @@ button.jwt-part:hover { border-color: var(--border-strong); background: var(--su
 
 
 
+
+/* --- 48. Unicode 字符查询（大字字形、编码行、区块格子、逐字表） ---------- */
+
+/* 输入框放大一号并换成等宽：这个工具查的就是「一个字长什么样」，
+   字形本身要能看清；等宽也让 U+1F600 这类码位对齐。 */
+.ul-input {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  letter-spacing: .01em;
+}
+
+/* 常用字符胶囊：方格按钮，长宽一致，emoji 也能放得下 */
+.ul-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.ul-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.ul-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+/* 字形 + 事实两栏。字形一栏固定宽度，事实一栏吃掉剩下的空间 */
+.ul-card {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.ul-glyph-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 148px;
+  padding: 14px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg-inset);
+  text-align: center;
+}
+.ul-glyph {
+  position: relative;
+  font-family: var(--font-sans), "Apple Color Emoji", "Segoe UI Emoji",
+               "Noto Color Emoji", "Segoe UI Symbol";
+  font-size: clamp(2.6rem, 3.4rem + 1.2vw, 4rem);
+  line-height: 1.05;
+  color: var(--text);
+}
+/* 「本来就看不见」：用虚线框把它的位置标出来，否则和「没有输入」长得一样 */
+.ul-glyph--blank::before {
+  content: "";
+  position: absolute;
+  inset: -6px -14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-sm);
+}
+/* 组合标记单独出现时没有底，给它一个浅色占位感 */
+.ul-glyph--mark { color: var(--text-muted); }
+.ul-glyph--empty {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+.ul-glyph-cap {
+  font-size: .68rem;
+  line-height: 1.45;
+  color: var(--text-faint);
+  overflow-wrap: anywhere;
+}
+
+.ul-facts { min-width: 0; }
+.ul-name {
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+.ul-name--none {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.ul-sub {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+.ul-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+/* 编码行：三列（名字 / 值 / 说明）。值可以很长（百分号编码），
+   说明可以很长（代理对写法），两列都允许折行，别用省略号吞掉内容。 */
+.ul-enc { margin-top: 16px; }
+.ul-enc-row {
+  grid-template-columns: 66px minmax(0, 1fr) minmax(0, .85fr);
+  align-items: baseline;
+  cursor: pointer;
+}
+.ul-enc-value {
+  font-family: var(--font-mono);
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+.ul-enc-note {
+  font-size: .72rem;
+  line-height: 1.5;
+  color: var(--text-faint);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* 属性表：术语在左、取值在右，行间用细线分隔（比一张满框的表格轻） */
+.ul-props {
+  margin: 16px 0 0;
+  padding: 0;
+}
+.ul-prop {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+}
+.ul-prop:first-child { border-top: none; }
+.ul-prop dt {
+  font-size: .78rem;
+  font-weight: 650;
+  color: var(--text-faint);
+  letter-spacing: .02em;
+}
+.ul-prop dd {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 区块格子。256 格必须自己滚：整页会被顶得很长，而这块是「随手点点看」的 */
+.ul-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+  max-height: 268px;
+  overflow: auto;
+  padding: 2px;
+}
+.ul-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.ul-cell:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+.ul-cell--blank { color: var(--text-faint); }
+/* 当前字符：分类主题色描边 + 淡底。三处（区块 / 表格 / 搜索）共用这一个类 */
+.ul-cell.is-active,
+.ul-hit.is-active {
+  border-color: var(--hub-accent, var(--accent));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ul-range {
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  color: var(--text-faint);
+  max-width: 320px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ul-count {
+  font-size: .74rem;
+  color: var(--text-faint);
+}
+
+/* 逐字表 */
+.ul-stats { margin-bottom: 14px; }
+.ul-table .data-table td { cursor: pointer; }
+.ul-table .ul-num {
+  width: 1%;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.ul-table .ul-ch {
+  width: 1%;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  text-align: center;
+}
+.ul-table .ul-ch--blank { color: var(--text-faint); }
+/* 名称列是全表唯一会长的列：别的列都收成内容宽度，宽度全给它 */
+.ul-table .ul-name-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ul-table .ul-bytes {
+  white-space: nowrap;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+.ul-table tr[data-cp]:hover td { background: var(--surface-2); }
+.ul-table tr.is-active td { background: var(--accent-soft); }
+.ul-table-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+/* 名称搜索结果：一行一条，点一条换详情 */
+.ul-results {
+  display: grid;
+  gap: 4px;
+}
+.ul-hit {
+  display: grid;
+  grid-template-columns: 38px 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.ul-hit:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+.ul-hit-ch {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  text-align: center;
+}
+.ul-hit-ch--blank { color: var(--text-faint); }
+.ul-hit-cp {
+  font-size: .76rem;
+  color: var(--text-muted);
+}
+.ul-hit-name {
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ul-hint {
+  padding: 6px 2px;
+  font-size: .85rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  /* 窄屏把字形放到上面居中，事实跟在下面 */
+  .ul-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ul-glyph-wrap { min-height: 118px; }
+  .ul-enc-row { grid-template-columns: 58px minmax(0, 1fr); }
+  /* 说明文字在两列布局里没地方站，折到值的下面一行 */
+  .ul-enc-note {
+    grid-column: 2;
+    text-align: left;
+  }
+  .ul-prop { grid-template-columns: 82px minmax(0, 1fr); gap: 8px; }
+  .ul-hit { grid-template-columns: 32px 78px minmax(0, 1fr); gap: 8px; }
+  .ul-range { max-width: 180px; }
+}
+
+/* 查询框：这里要的是一个「看得见」的输入框，不是贴合面板的裸输入。
+   它是整页唯一的入口，得让人一眼知道往哪儿打字 —— 所以套一层 .ul-find
+   让它不匹配 `.panel-body > .input`（那条规则会把描边与底色一起去掉）。 */
+.ul-find .input {
+  padding: 12px 14px;
+  font-size: 1.05rem;
+}

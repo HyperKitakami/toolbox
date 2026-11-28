@@ -1141,3 +1141,53 @@
 允许使用、复制、修改与分发，要求保留版权声明。本项目在生成的文件头保留了来源与许可说明。
 
 **Unicode 官方不发布 `Unihan.zip` 的校验和文件**（`Unihan.zip.sha256` 与 `.md5` 都返回 404）。
+
+---
+
+### Unicode 字符数据库
+
+| | |
+|---|---|
+| 版本 | Unicode 18.0.0（`Blocks.txt` 头部标注：Date 2026-07-08、Unicode Version 18.0.0） |
+| 用途 | 字符名称、区块、书写系统、东亚宽度（Unicode 字符查询工具） |
+| 许可 | **Unicode License v3.0** |
+| 版权 | © 2026 Unicode®, Inc. |
+| 来源 | https://www.unicode.org/Public/UCD/latest/ucd/<br>字段说明：https://www.unicode.org/reports/tr44/ |
+| 文件 | `js/vendor/unicode-data.js` |
+| 本项目文件 sha256 | `e86dac13462728327e4ea5331f6d2666f446a09009ced1f20b2049fb261aaaa3` |
+| 本项目文件大小 | 688223 字节（gzip 后约 232 KB） |
+
+四个官方文件的 sha256（`UCD/latest` 与 `18.0.0` 两个地址下载结果一致）：
+
+| 源文件 | sha256 |
+|---|---|
+| `UnicodeData.txt` | `0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950` |
+| `Blocks.txt` | `a58f8d322f3c5e254f9f97b1cbf76a454a7e02de6ac35619a5e4f27aaabfd553` |
+| `Scripts.txt` | `0071fd81b6aeae25f6e8bce8efec3066a6476a91b49bdb2f52dc76e817862a6a` |
+| `EastAsianWidth.txt` | `a0cf29eacd00cfcaec4381c6b7c281685f18dbb4e7ff82b4076ccb342ca839aa` |
+
+**这是一份加工过的文件，不是原样复制。** 加工脚本随仓库提供：`scripts/gen-unicode-data.mjs`
+（`node scripts/gen-unicode-data.mjs` 可直接联网重生成；`--dir <目录>` 用本地已下载的文件）。
+
+加工分四步：
+
+1. `UnicodeData.txt` 逐行取「码位 + 名称」。`<control>` 这类条目取最后一列的
+   Unicode 1.0 别名（`LINE FEED (LF)` 比 `<control>` 有用）；名称里的单引号、
+   反斜杠、制表符与换行在写进 JS 字面量时转义
+2. **名称表按字典序做前缀压缩**：每行只存「码位 base36 + 与上一条名称的公共前缀长度
+   + 剩余部分」。`LATIN CAPITAL LETTER A/B/C…` 这种成组的名称能省掉绝大部分字符 ——
+   41297 条名称从 1.2 MB 压到约 600 KB，可由 `js/unicode-utils.js` 十行代码还原
+3. **成组出现的字符不逐条存名称**，只记区间与前缀（14 段）：CJK 统一表意文字、
+   西夏文拼 `CJK UNIFIED IDEOGRAPH-4E00` / `TANGUT IDEOGRAPH-17000` 这样的官方名称；
+   谚文音节（U+AC00–U+D7A3）的名称由初声 / 中声 / 终声三段 Jamo 拼成
+   （`HANGUL SYLLABLE GA`），表在运行时
+4. `Blocks.txt` 原样转成「起始 结束 名称」；`Scripts.txt` 与 `EastAsianWidth.txt`
+   把相邻且同值的区间合并（脚本从几千段合并到 999 段，宽度只留 W / F / A 三类共 305 段）
+
+**没有改动任何名称或范围**，只做了编码方式上的压缩。数据文件头部写明了版本、来源、
+许可与还原方法；`js/unicode-utils.js` 的注释说明了每一处解析。
+
+> **为什么要把 690 KB 放进仓库。** 浏览器没有「码位 → 字符名」的接口，
+> 而这个工具最常被问的就是「这个符号叫什么」。官方 `UnicodeData.txt` 是 2.2 MB，
+> 压缩后 690 KB，gzip 后约 232 KB —— 只在这个工具页加载，其余页面不受影响。
+> 想再小一点只能砍字符，而「查不到某个冷门字符」正是这类工具最不该有的毛病。

@@ -62,5 +62,23 @@
     "size": 23758,
     "usedBy": ["tools/slug-generator/"],
     "modified": true
+  },
+  {
+    "name": "unicode-character-database",
+    "version": "Unicode 18.0.0",
+    "file": "unicode-data.js",
+    "license": "Unicode License v3.0",
+    "homepage": "https://www.unicode.org/reports/tr44/",
+    "source": "https://www.unicode.org/Public/UCD/latest/ucd/ → UnicodeData.txt（字符名称与算法命名区间）+ Blocks.txt（区块）+ Scripts.txt（书写系统）+ EastAsianWidth.txt（东亚宽度 W / F / A）；四个文件由 scripts/gen-unicode-data.mjs 解析合并，名称按字典序做前缀压缩后写成一份 JS 数据",
+    "sourceSha256": {
+      "UnicodeData.txt": "0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950",
+      "Blocks.txt": "a58f8d322f3c5e254f9f97b1cbf76a454a7e02de6ac35619a5e4f27aaabfd553",
+      "Scripts.txt": "0071fd81b6aeae25f6e8bce8efec3066a6476a91b49bdb2f52dc76e817862a6a",
+      "EastAsianWidth.txt": "a0cf29eacd00cfcaec4381c6b7c281685f18dbb4e7ff82b4076ccb342ca839aa"
+    },
+    "sha256": "e86dac13462728327e4ea5331f6d2666f446a09009ced1f20b2049fb261aaaa3",
+    "size": 688223,
+    "usedBy": ["tools/unicode-lookup/"],
+    "modified": true
   }
 ]

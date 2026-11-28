@@ -153,6 +153,10 @@
       '实时渲染 Markdown，生成可跳转的文档大纲，附字数与阅读时长统计，草稿自动保存在本地。',
       ['markdown', '预览', 'md', '大纲'], 'ready', 78],
 
+    ['unicode-lookup', 'Unicode 字符查询', 'developer',
+      '输入字符查码位、输入码位查字符：官方名称、类别、书写系统、所属区块，以及 UTF-8 / UTF-16 / HTML / JS / CSS / URL 十来种写法一次列全。U+1F600、0x41、\\u{1F600}、&#x1F600; 这些写法互认，还能按名称搜（arrow、heart）。整个字符库离线内置，查询不出本机。',
+      ['unicode', '码位', '字符', 'utf-8', 'emoji', '实体'], 'ready', 76],
+
     ['cron-parser', 'Cron 表达式解析', 'developer',
       '把 Cron 表达式翻译成人话，并列出未来若干次触发时间。',
       ['cron', '定时', '解析'], 'suspended', 72],
