@@ -36,6 +36,18 @@
     "modified": false
   },
   {
+    "name": "jsqr",
+    "version": "1.4.0",
+    "file": "jsqr.umd.js",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/cozmo/jsQR",
+    "source": "npm jsqr@1.4.0 → package/dist/jsQR.js",
+    "sha256": "bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859",
+    "size": 256885,
+    "usedBy": ["tools/qr-parse/"],
+    "modified": false
+  },
+  {
     "name": "eff-large-wordlist",
     "version": "2016-07-18",
     "file": "eff-large-wordlist.js",

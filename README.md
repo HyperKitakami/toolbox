@@ -49,6 +49,7 @@ tools-box/
 │   ├── random-utils.js         随机取样与字符集（生成器类工具共用）
 │   ├── password-utils.js       爆破时间、强度分档与强度估算
 │   ├── qr-utils.js             二维码矩阵 → SVG / canvas 几何
+│   ├── qr-decode.js            二维码识别：像素 → 文本，含单图多码切分（自研）
 │   ├── unicode-utils.js        码位解析、名称 / 区块 / 脚本 / 编码换算（Unicode 查询）
 │   ├── lorem-corpus.js         占位文本语料（拉丁 + 中文）
 │   ├── mock-data-corpus.js     测试数据语料（姓氏、地名、公司词…）

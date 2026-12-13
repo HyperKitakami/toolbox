@@ -272,10 +272,16 @@ export default async function run() {
 
   /* 相对现在 */
   /* 输入是秒级的，而页面里的「现在」是毫秒级的 —— 用 floor/ceil 把截断误差
-     放到安全的一侧，否则 +7200 秒算出来的 diff 会落在 7199.x 秒，被算成「1 小时后」 */
+     放到安全的一侧，否则 +7200 秒算出来的 diff 会落在 7199.x 秒，被算成「1 小时后」。
+
+     另外「未来」那一侧还要额外留够余量：目标时刻是算死的，而「现在」在断言时
+     已经往前走了，diff 只会**变小**。全量运行时前面几个套件要跑好几十秒、
+     机器一慢就可能掉到 2 小时以下，于是明明是「2 小时后」却报「1 小时后」。
+     给她多留 60 秒余量（2 小时 1 分仍然落在「2 小时后」这一档），
+     这样一次抖动不会改变档位。 */
   await setInput(String(Math.floor(Date.now() / 1000) - 7200));
   ok('2 小时前', get('相对现在') === '2 小时前', get('相对现在'));
-  await setInput(String(Math.ceil(Date.now() / 1000) + 7200));
+  await setInput(String(Math.ceil(Date.now() / 1000) + 7260));
   ok('2 小时后', get('相对现在') === '2 小时后', get('相对现在'));
   await setInput(String(Math.floor(Date.now() / 1000)));
   /* 秒级输入 vs 毫秒级的「现在」：capture 之后只要跨过一个整秒，diff 就从
